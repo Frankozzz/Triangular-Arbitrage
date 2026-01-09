@@ -1,0 +1,18 @@
+# TFT Bot Requirements
+# Install with: pip install -r tft_requirements.txt
+
+# Screen capture and image processing
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+mss>=9.0.0
+
+# OCR for text detection
+pytesseract>=0.3.10
+
+# Mouse and keyboard automation
+pyautogui>=0.9.54
+
+# Optional: For enhanced image recognition
+# tensorflow>=2.13.0  # For ML-based champion recognition
+# scikit-image>=0.21.0  # For advanced image processing
