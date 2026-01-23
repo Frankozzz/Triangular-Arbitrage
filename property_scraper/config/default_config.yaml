@@ -1,0 +1,92 @@
+# Property Scraper Default Configuration
+# Copy this file and customize for your needs
+
+env: development
+log_level: INFO
+data_dir: data
+
+crawler:
+  base_url: https://www.portalinmobiliario.com
+  search_path: /venta/departamento
+  requests_per_second: 0.5
+  burst_size: 1
+  max_retries: 3
+  retry_base_delay: 2.0
+  max_pages_per_search: 50
+  checkpoint_interval: 10
+  store_raw_html: false
+
+scraping:
+  request_timeout: 30.0
+  extraction_version: "1.0"
+  default_comunas:
+    - Providencia
+    - Las Condes
+    - Vitacura
+    - Ñuñoa
+    - Santiago
+    - La Reina
+    - Lo Barnechea
+    - Macul
+    - La Florida
+    - Peñalolén
+
+scoring:
+  strategy_weights:
+    cheapest_absolute: 1.0
+    lowest_uf_per_m2: 1.5
+    renovation_value_add: 1.2
+    best_rental_yield: 1.5
+    best_liquidity: 1.0
+    underpriced_vs_comps: 2.0
+
+  high_demand_comunas:
+    - Providencia
+    - Las Condes
+    - Vitacura
+    - Ñuñoa
+    - Santiago
+    - La Reina
+    - Lo Barnechea
+
+  rent_uf_per_m2_by_comuna:
+    Providencia: 0.30
+    Las Condes: 0.32
+    Vitacura: 0.35
+    Ñuñoa: 0.26
+    Santiago: 0.24
+    La Reina: 0.28
+    Lo Barnechea: 0.33
+    Macul: 0.22
+    La Florida: 0.20
+    Peñalolén: 0.19
+
+  default_rent_uf_per_m2: 0.25
+
+  renovation_cost_by_condition:
+    to_remodel: 450000
+    fair: 250000
+    good: 100000
+    excellent: 0
+    new: 0
+    unknown: 150000
+
+  metro_proximity_bonus_meters: 500
+  underpriced_threshold_percent: 15.0
+
+database:
+  sqlite_path: data/property_scraper.db
+  pool_size: 5
+  pool_max_overflow: 10
+  # PostgreSQL settings (uncomment to use)
+  # postgres_host: localhost
+  # postgres_port: 5432
+  # postgres_db: property_scraper
+  # postgres_user: your_user
+  # postgres_password: your_password
+
+export:
+  output_dir: data/exports
+  default_format: csv
+  csv_delimiter: ","
+  parquet_compression: snappy
